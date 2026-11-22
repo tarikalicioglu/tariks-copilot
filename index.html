@@ -279,7 +279,7 @@ function evCard(e){
 }
 function vTakvim(){
   let h=`<div class="top"><h1 class="gt">Takvim</h1><span class="sp"></span><span class="mu sm">14 gün</span></div>`;
-  h+=chips([['Hepsi','Hepsi'],['Fav','★ Favoriler'],...CITIES.map(c=>[c,c])],ui.city,'city');
+  const chipRow=n=>`<div class="chips"><button class="chip${ui.gb?' a':''}" data-act="gb">Gün Boyu (${n})</button>${[['Hepsi','Hepsi'],['Fav','★ Favoriler'],...CITIES.map(c=>[c,c])].map(([k,l])=>`<button class="chip${ui.city===k?' a':''}" data-act="city" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
   const t0=new Date();t0.setHours(0,0,0,0);const t1=new Date(t0.getTime()+14*86400000);
   if(EV.updated){const age=Math.floor((Date.now()-new Date(EV.updated+'T12:00:00'))/86400000);h+=`<div class="xs ${age>7?'gt':'mu'}" style="margin:2px 0 4px">Son güncelleme: ${dfmt(EV.updated)}${age>7?' · '+age+' gün önce. Claude\'a "etkinlikleri güncelle" de.':''}</div>`}
   const isM=e=>e.to&&e.to>e.date;
@@ -288,14 +288,16 @@ function vTakvim(){
   let M=fl(EV.events.filter(e=>isM(e)&&e.to>=tdy&&e.date<lim)).sort((a,b)=>a.date.localeCompare(b.date));
   let L=fl(EV.events.filter(e=>{const d=new Date(e.date+'T12:00:00');return !isM(e)&&d>=t0&&d<t1&&evEnd(e)>new Date(Date.now()-3600000)}));
   L.sort((a,b)=>(a.date+(a.end||'')).localeCompare(b.date+(b.end||'')));
+  h+=chipRow(M.length);
+  if(ui.gb){
+    if(!M.length)h+=`<div class="cd mu">Gün boyu süren etkinlik yok.</div>`;
+    M.forEach(e=>{h+=evCard(e)});return h}
   let ds='<div class="chips"><button class="chip dc'+(ui.day?'':' a')+'" data-act="day" data-v=""><small>14</small><b>Hepsi</b></button>';
   for(let i=0;i<14;i++){const d=new Date(t0.getTime()+i*86400000+43200000),k=ymd(d),n=L.filter(e=>e.date===k).length;
     ds+=`<button class="chip dc${ui.day===k?' a':''}${n?'':' z'}" data-act="day" data-v="${k}"><small>${i?['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()]:'Bugün'}</small><b>${d.getDate()}</b><i>${n||'·'}</i></button>`}
   h+=ds+'</div>';
-  if(ui.day){M=M.filter(e=>e.date<=ui.day&&e.to>=ui.day);L=L.filter(e=>e.date===ui.day);
-    if(!L.length&&!M.length)h+=`<div class="cd mu">Bu gün etkinlik yok.</div>`}
-  else if(!L.length&&!M.length)h+=`<div class="cd mu">Etkinlik yok. Claude'dan güncelleme iste.</div>`;
-  if(M.length){h+=`<div class="dh sv day">Günlük süren</div>`;M.forEach(e=>{h+=evCard(e)})}
+  if(ui.day)L=L.filter(e=>e.date===ui.day);
+  if(!L.length)h+=`<div class="cd mu">${ui.day?'Bu gün etkinlik yok.':'Etkinlik yok. Claude\'dan güncelleme iste.'}</div>`;
   let last='';
   L.forEach(e=>{
     if(e.date!==last){last=e.date;const lab=e.date===tdy?'Bugün':dfmt(e.date);h+=`<div class="dh sv day">${lab}</div>`}
@@ -489,7 +491,7 @@ const act={
   'sub-kayit'(d){sub.kayit=d.v;render()},'sub-hesap'(d){sub.hesap=d.v;render()},
   'calc-reset'(){const c=curCalc();if(c){resetCalc(c);save();render()}},
   'calc-reset-all'(){Object.values(CALCS).forEach(v=>resetCalc(v[1]));resetCalc(MAAS);save();render()},
-  city(d){ui.city=d.v;render()},day(d){ui.day=d.v;render()},cat(d){ui.cat=d.v;render()},
+  city(d){ui.city=d.v;render()},day(d){ui.day=d.v;render()},gb(){ui.gb=!ui.gb;render()},cat(d){ui.cat=d.v;render()},
   start(){const ru=restUntil();if(ru>Date.now()&&!ui.restOk){ui.restOk=true;render();return}S.active={ts:Date.now(),brkMs:0,brkStart:0};ui.restOk=false;save();render()},
   brk(){const a=S.active;if(!a)return;if(a.brkStart){a.brkMs=(a.brkMs||0)+Date.now()-a.brkStart;a.brkStart=0}else a.brkStart=Date.now();save();render()},
   stop(){const a=S.active;if(!a)return;if(a.brkStart){a.brkMs=(a.brkMs||0)+Date.now()-a.brkStart;a.brkStart=0}
