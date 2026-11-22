@@ -1,42 +1,6 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-11-22",
  "events": [
-  {
-   "id": "d1",
-   "title": "Let's Dance Live-Tour",
-   "city": "Düsseldorf",
-   "venue": "PSD Bank Dome",
-   "date": "2026-11-18",
-   "start": "19:30",
-   "end": "22:30",
-   "imp": 3,
-   "note": "Bitiş tahmini",
-   "est": true
-  },
-  {
-   "id": "d2",
-   "title": "The Prodigy",
-   "city": "Düsseldorf",
-   "venue": "Mitsubishi Electric Halle",
-   "date": "2026-11-18",
-   "start": "20:00",
-   "end": "22:30",
-   "imp": 2,
-   "note": "Bitiş tahmini",
-   "est": true
-  },
-  {
-   "id": "d3",
-   "title": "Andreas Gabalier unplugged",
-   "city": "Düsseldorf",
-   "venue": "Tonhalle",
-   "date": "2026-11-18",
-   "start": "20:00",
-   "end": "22:30",
-   "imp": 1,
-   "note": "Bitiş tahmini",
-   "est": true
-  },
   {
    "id": "d4",
    "title": "The Script",
@@ -98,30 +62,6 @@
    "est": true
   },
   {
-   "id": "d9",
-   "title": "Fortuna Düsseldorf - Großaspach",
-   "city": "Düsseldorf",
-   "venue": "Merkur Spiel-Arena",
-   "date": "2026-11-21",
-   "start": "14:00",
-   "end": "15:55",
-   "imp": 2,
-   "note": "3. Liga maçı",
-   "est": true
-  },
-  {
-   "id": "g1",
-   "title": "Schalke 04 - VfB Stuttgart",
-   "city": "Gelsenkirchen",
-   "venue": "Veltins-Arena",
-   "date": "2026-11-21",
-   "start": "18:30",
-   "end": "20:25",
-   "imp": 3,
-   "note": "Bundesliga, Bitiş tahmini",
-   "est": true
-  },
-  {
    "id": "b1",
    "title": "VfL Bochum - Darmstadt 98",
    "city": "Bochum",
@@ -180,19 +120,6 @@
    "imp": 1,
    "note": "Başlangıç ve bitiş tahmini, doğrula",
    "est": true
-  },
-  {
-   "id": "m1",
-   "title": "MEDICA (Fachmesse)",
-   "city": "Düsseldorf",
-   "venue": "Messe Düsseldorf",
-   "date": "2026-11-16",
-   "to": "2026-11-19",
-   "start": "10:00",
-   "end": "18:00",
-   "imp": 3,
-   "note": "19.11'de 16:00'da kapanır. Sadece iş dünyası ziyaretçisi.",
-   "est": false
   },
   {
    "id": "m2",
@@ -258,6 +185,215 @@
    "imp": 2,
    "note": "Kaynak açılış gününde tutarsız, doğrula.",
    "est": false
+  },
+  {
+   "id": "d10",
+   "title": "Muse (Wow! Signal Tour)",
+   "city": "Düsseldorf",
+   "venue": "PSD Bank Dome",
+   "date": "2026-11-24",
+   "start": "20:00",
+   "end": "22:30",
+   "imp": 3,
+   "note": "Muse + Dead Poet Society. Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "d11",
+   "title": "Muse (Wow! Signal Tour)",
+   "city": "Düsseldorf",
+   "venue": "PSD Bank Dome",
+   "date": "2026-11-25",
+   "start": "20:00",
+   "end": "22:30",
+   "imp": 3,
+   "note": "İkinci konser. Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "d12",
+   "title": "Sarah Brightman – A Winter Symphony",
+   "city": "Düsseldorf",
+   "venue": "Mitsubishi Electric Halle",
+   "date": "2026-12-03",
+   "start": "20:00",
+   "end": "22:15",
+   "imp": 2,
+   "note": "Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "d13",
+   "title": "Kehlani",
+   "city": "Düsseldorf",
+   "venue": "PSD Bank Dome",
+   "date": "2026-12-05",
+   "start": "20:00",
+   "end": "22:30",
+   "imp": 2,
+   "note": "Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "d14",
+   "title": "beabadoobee",
+   "city": "Düsseldorf",
+   "venue": "Mitsubishi Electric Halle",
+   "date": "2026-12-07",
+   "start": "20:00",
+   "end": "22:15",
+   "imp": 2,
+   "note": "Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "d15",
+   "title": "Phoebe Bridgers",
+   "city": "Düsseldorf",
+   "venue": "PSD Bank Dome",
+   "date": "2026-12-08",
+   "start": "20:00",
+   "end": "22:30",
+   "imp": 2,
+   "note": "Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "e2",
+   "title": "Özcan Cosar – VIP (komedi)",
+   "city": "Essen",
+   "venue": "Grugahalle",
+   "date": "2026-11-28",
+   "start": "20:00",
+   "end": "22:30",
+   "imp": 3,
+   "note": "Başlangıç kaynaklı (20:00), bitiş tahmini",
+   "est": true
+  },
+  {
+   "id": "e3",
+   "title": "Internationaler Weihnachtsmarkt Essen",
+   "city": "Essen",
+   "venue": "Kennedyplatz",
+   "date": "2026-11-13",
+   "to": "2026-12-23",
+   "start": "11:00",
+   "end": "21:00",
+   "imp": 2,
+   "note": "13.11–23.12. Geçen yıl: Paz–Per 11–21, Cum/Cmt 11–22. 22.11 (Totensonntag) kapalı. Saat doğrula",
+   "est": true
+  },
+  {
+   "id": "e4",
+   "title": "Rot-Weiss Essen – MSV Duisburg (Derbi)",
+   "city": "Essen",
+   "venue": "Stadion an der Hafenstraße",
+   "date": "2026-12-12",
+   "start": "14:00",
+   "end": "15:55",
+   "imp": 3,
+   "note": "Başlangıç DFB'den, bitiş tahmini",
+   "est": true
+  },
+  {
+   "id": "u4",
+   "title": "MSV Duisburg – Waldhof Mannheim",
+   "city": "Duisburg",
+   "venue": "Schauinsland-Reisen-Arena",
+   "date": "2026-12-04",
+   "start": "19:00",
+   "end": "20:55",
+   "imp": 2,
+   "note": "DFB: Cuma 19:00. Bitiş tahmini",
+   "est": true
+  },
+  {
+   "id": "u5",
+   "title": "Duisburger Weihnachtsmarkt",
+   "city": "Duisburg",
+   "venue": "Königstraße Duisburg",
+   "date": "2026-11-12",
+   "to": "2026-12-30",
+   "start": "11:00",
+   "end": "21:00",
+   "imp": 2,
+   "note": "12.11–30.12. Cum/Cmt muhtemelen 22:00'ye kadar. Saatler doğrulanmadı",
+   "est": true
+  },
+  {
+   "id": "u6",
+   "title": "Lichtermarkt Landschaftspark",
+   "city": "Duisburg",
+   "venue": "Landschaftspark Duisburg-Nord",
+   "date": "2026-11-27",
+   "to": "2026-11-29",
+   "start": "13:00",
+   "end": "22:00",
+   "imp": 2,
+   "note": "27–29.11. Giriş 7 €. Cuma 13:00'ten, Cmt/Paz daha uzun. Bitiş tahmini",
+   "est": true
+  },
+  {
+   "id": "b2",
+   "title": "Bochumer Weihnachtsmarkt",
+   "city": "Bochum",
+   "venue": "Weihnachtsmarkt Bochum",
+   "date": "2026-11-19",
+   "to": "2026-12-23",
+   "start": "11:00",
+   "end": "22:00",
+   "imp": 2,
+   "note": "Bitiş tarihi ve saatler geçen yıla göre tahmini (2025: günlük 11–22). Doğrula",
+   "est": true
+  },
+  {
+   "id": "b3",
+   "title": "Starlight Express (müzikal)",
+   "city": "Bochum",
+   "venue": "Starlight Express Theater",
+   "date": "2026-11-22",
+   "to": "2026-12-31",
+   "start": "19:30",
+   "end": "22:00",
+   "imp": 2,
+   "note": "Pazartesi kapalı. Hafta sonu ~14:30 ve 19:30, Pazar ~13:30/18:30. Seans saati günlere göre değişir. Doğrula",
+   "est": true
+  },
+  {
+   "id": "mh1",
+   "title": "The Music of Hans Zimmer & Others",
+   "city": "Mülheim",
+   "venue": "Stadthalle Mülheim",
+   "date": "2026-11-27",
+   "start": "20:00",
+   "end": "22:15",
+   "imp": 2,
+   "note": "Başlangıç ve bitiş tahmini, doğrula",
+   "est": true
+  },
+  {
+   "id": "mh2",
+   "title": "Santa Claus – Weihnachtsmusical",
+   "city": "Mülheim",
+   "venue": "Stadthalle Mülheim",
+   "date": "2026-11-28",
+   "start": "17:00",
+   "end": "19:00",
+   "imp": 1,
+   "note": "Başlangıç kaynaklı (17:00), bitiş tahmini",
+   "est": true
+  },
+  {
+   "id": "mh3",
+   "title": "All I Want For Christmas",
+   "city": "Mülheim",
+   "venue": "Stadthalle Mülheim",
+   "date": "2026-12-05",
+   "start": "20:00",
+   "end": "22:15",
+   "imp": 1,
+   "note": "Başlangıç kaynaklı (20:00), bitiş tahmini",
+   "est": true
   }
  ],
  "venues": {
@@ -320,6 +456,38 @@
   "St.-Georgs-Kirche": {
    "addr": "St.-Georgs-Kirche, Kirchplatz 19, 45525 Hattingen",
    "pid": "ChIJNZYWVR3fuEcRUAFXBr-ZRe8"
+  },
+  "Grugahalle": {
+   "addr": "Grugahalle, Messeplatz 2, 45131 Essen",
+   "pid": "ChIJURa4HCTDuEcR1T32jqy5T0k"
+  },
+  "Stadion an der Hafenstraße": {
+   "addr": "Stadion an der Hafenstraße, Hafenstraße 97A, 45356 Essen",
+   "pid": "ChIJXf-k8y3ouEcRKU1yG7oVU3Q"
+  },
+  "Starlight Express Theater": {
+   "addr": "Starlight Express Theater, Stadionring 24, 44791 Bochum",
+   "pid": "ChIJC6KBjC_guEcRUdD5hm2cHvo"
+  },
+  "Stadthalle Mülheim": {
+   "addr": "Stadthalle Mülheim an der Ruhr, Theodor-Heuss-Platz 1, 45468 Mülheim an der Ruhr",
+   "pid": "ChIJET-zOxLBuEcRoF4whSvcX74"
+  },
+  "Landschaftspark Duisburg-Nord": {
+   "addr": "Landschaftspark Duisburg-Nord, Emscherstraße 71, 47137 Duisburg",
+   "pid": "ChIJ5b0tSdq_uEcR1CCKQyNztJc"
+  },
+  "Kennedyplatz": {
+   "addr": "Kennedyplatz, 45127 Essen",
+   "pid": "ChIJBWVCBZzDuEcRCwQ-a8uLqLs"
+  },
+  "Königstraße Duisburg": {
+   "addr": "Weihnachtsmarkt Duisburg, Königstraße 45, 47051 Duisburg",
+   "pid": "ChIJadnZCgC_uEcRfmZ2DM7kts8"
+  },
+  "Weihnachtsmarkt Bochum": {
+   "addr": "Dr.-Ruer-Platz, 44787 Bochum",
+   "pid": "ChIJ2-kWqRXguEcRaOHHNJfYK9Y"
   }
  }
 }
