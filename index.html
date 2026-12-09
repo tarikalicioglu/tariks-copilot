@@ -158,6 +158,7 @@ function vAna(){
     h+=`<div class="cd gc" style="text-align:center;padding:22px 10px"><div class="xs mu">${on?'ÇEVRİMİÇİ':'MOLADA'} · başlangıç ${hh(a.ts)}</div><div class="big-n gt" id="tm" style="font-size:44px">${hms(activeMin()*60000)}</div><div class="xs mu" style="margin-top:4px">Mola hariç çalışma süresi${a.km0!=null&&a.km0!==''?' · başlangıç '+num(a.km0,0)+' km':''}</div></div>
     <button class="btn ${on?'':'gold '}big" data-act="brk">${ic('pause')} ${on?'Mola (çevrimdışı)':'Devam (çevrimiçi)'}</button>
     <button class="btn ${on?'gold ':''}big" data-act="stop">${ic('stop')} Bitir</button>
+    <div class="row" style="margin-top:10px"><button class="btn s" data-act="areset" style="flex:1">Sıfırla (şimdiden başlat)</button><button class="btn s red" data-act="acancel" style="flex:1">${ic('trash',15)} Sil / İptal</button></div>
     <div class="row" style="margin-top:12px;justify-content:center"><span class="xs mu">Son geçişi düzelt:</span><button class="btn s" data-act="fix" data-v="-5">−5 dk</button><button class="btn s" data-act="fix" data-v="5">+5 dk</button></div>`;
   }
   if(m>0)h+=`<div class="g2" style="margin-top:14px">${stat('Bugün saat',num(ph))}${stat('Bugün ciro',eur(rev,0),1)}</div>`;
@@ -233,7 +234,7 @@ function vKayit(){
       h+=`<div class="cd"><div class="row"><b>${dfmt(s.date)}</b><span class="mu sm">${esc(s.start)}–${esc(s.end)}</span><span class="sp"></span><b class="gt">${eur(r,0)}</b></div>
       <div class="sm mu" style="margin-top:4px">${num(m/60)} sa · ${num(m>0?r/(m/60):0)} €/sa${toN(s.km)?' · '+num(toN(s.km),0)+' km':''}${(toN(s.charge)||toN(s.other))?' · gider '+eur(toN(s.charge)+toN(s.other),0)+' · net '+eur(net,0):''}</div>
       ${s.note?`<div class="sm" style="margin-top:4px">${esc(s.note)}</div>`:''}
-      <div class="row" style="margin-top:8px"><button class="btn s" data-act="editshift" data-id="${s.id}">Düzenle</button><button class="btn s red" data-act="delshift" data-id="${s.id}">${ic('trash',15)}</button></div></div>`});
+      <div class="row" style="margin-top:8px"><button class="btn s" data-act="editshift" data-id="${s.id}">Düzenle</button><button class="btn s red" data-act="delshift" data-id="${s.id}">${ic('trash',15)} Sil</button></div></div>`});
   }else if(sub.kayit==='olay'){
     h+=`<button class="btn gold" data-act="newinc">${ic('plus')} Olay ekle</button>`;
     const L=[...S.incidents].sort((a,b)=>b.date.localeCompare(a.date));
@@ -386,7 +387,7 @@ function settingsHtml(){const s=S.set;return `<h1 class="gt">Ayarlar</h1>
 <div class="dh gt">Yedek</div><div class="xs mu">Verini kopyala, diğer kopyada yapıştır. Aynı kayıtlar ikilenmez.</div>
 <div class="row" style="margin-top:10px"><button class="btn gold s" data-act="copybk">${ic('copy',16)} Yedeği kopyala</button><button class="btn s" data-act="pastebk">Yedeği yapıştır</button></div>
 <div class="dh gt">Etkinlikler</div><div class="xs mu">${EV.updated?'Son güncelleme '+dfmt(EV.updated)+' · '+EV.events.length+' etkinlik':'Henüz yok'}</div>
-<div class="row" style="margin-top:16px"><button class="btn red s" data-act="wipe" id="wipe">Tüm veriyi sil</button><span class="sp"></span><button class="btn gold" data-act="close">Tamam</button></div>`}
+<div class="row" style="margin-top:16px;flex-wrap:wrap;gap:8px"><button class="btn red s" data-act="wipetoday">Bugünü sıfırla</button><button class="btn red s" data-act="wipe" id="wipe">Tüm veriyi sil</button><span class="sp"></span><button class="btn gold" data-act="close">Tamam</button></div>`}
 function exportData(){const n=new Date();const hd='Copilot Yedek '+pad(n.getDate())+'.'+pad(n.getMonth()+1)+'.'+n.getFullYear()+' '+pad(n.getHours())+':'+pad(n.getMinutes());return hd+'\n\n'+JSON.stringify({app:'sofor-defteri',v:1,t:Date.now(),shifts:S.shifts,incidents:S.incidents,phrases:S.phrases,fav:S.fav,rem:S.rem,set:S.set,calc:S.calc})}
 function importData(txt){
   let o;try{const a=txt.indexOf('{'),b=txt.lastIndexOf('}');o=JSON.parse(txt.slice(a,b+1))}catch(e){return 'Metin okunamadı. Tamamını yapıştır.'}
@@ -550,7 +551,14 @@ const act={
     if(!s.date||!s.start||!s.end){toast('Tarih, başlangıç, bitiş gerekli');return}
     const i=S.shifts.findIndex(x=>x.id===s.id);if(i>=0)S.shifts[i]=s;else S.shifts.push(s);
     S.active=null;save();closeSheet();render();toast('Kaydedildi')},
-  delshift(d,b){if(b.dataset.sure){S.shifts=S.shifts.filter(x=>x.id!==d.id);save();render()}else{b.dataset.sure=1;b.innerHTML='Sil?'}},
+  delshift(d){sheet(`<h1 class="gt">Kayıt silinsin mi?</h1><div class="row" style="margin-top:16px"><button class="btn red" data-act="delshift2" data-id="${d.id}" style="flex:1">Evet, sil</button><button class="btn" data-act="close">Vazgeç</button></div>`)},
+  delshift2(d){S.shifts=S.shifts.filter(x=>x.id!==d.id);save();closeSheet();render();toast('Silindi')},
+  acancel(){sheet(`<h1 class="gt">Çevrimiçi kaydı silinsin mi?</h1><div class="xs mu">Bu vardiya kaydedilmeden tamamen silinir.</div><div class="row" style="margin-top:16px"><button class="btn red" data-act="acancel2" style="flex:1">Evet, sil</button><button class="btn" data-act="close">Vazgeç</button></div>`)},
+  acancel2(){S.active=null;save();closeSheet();render();toast('Silindi')},
+  areset(){sheet(`<h1 class="gt">Sayaç sıfırlansın mı?</h1><div class="xs mu">Süre ve mola sıfırlanır, şimdiden yeniden başlar.</div><div class="row" style="margin-top:16px"><button class="btn gold" data-act="areset2" style="flex:1">Evet, sıfırla</button><button class="btn" data-act="close">Vazgeç</button></div>`)},
+  areset2(){const a=S.active;if(a){const n=Date.now();S.active={ts:n,brkMs:0,brkStart:0,km0:a.km0,seg:n}}save();closeSheet();render();toast('Sıfırlandı')},
+  wipetoday(d,b){if(b.dataset.sure){const t=today();S.shifts=S.shifts.filter(x=>x.date!==t);S.active=null;save();closeSheet();render();toast('Bugün sıfırlandı')}else{b.dataset.sure=1;b.textContent='Emin misin? Bas'}},
+  ecook(){const e=document.getElementById('eco');if(e){e.classList.add('out');setTimeout(()=>e.remove(),250)}},
   newinc(){sheet(incForm())},editinc(d){const i=S.incidents.find(x=>x.id===d.id);if(i)sheet(incForm(i))},
   saveinc(){const i={id:val('i_id')||uid(),date:val('i_date'),cat:val('i_cat'),title:val('i_title'),note:val('i_note')};const k=S.incidents.findIndex(x=>x.id===i.id);if(k>=0)S.incidents[k]=i;else S.incidents.push(i);save();closeSheet();render();toast('Kaydedildi')},
   delinc(d,b){if(b.dataset.sure){S.incidents=S.incidents.filter(x=>x.id!==d.id);save();render()}else{b.dataset.sure=1;b.innerHTML='Sil?'}},
@@ -587,6 +595,29 @@ function render(){
 function loadEvents(){
   try{fetch('events.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.events){EV=j;try{localStorage.setItem(LSE,JSON.stringify(j))}catch(e){}render()}}).catch(()=>{})}catch(e){}
 }
+/* ---------- ECO açılış uyarısı ---------- */
+let ecoSpoken=false;
+function ecoSay(){try{const u=new SpeechSynthesisUtterance('Stelle das Auto in den ECO-Modus.');u.lang='de-DE';u.rate=.9;const v=(speechSynthesis.getVoices()||[]).find(x=>x.lang&&x.lang.toLowerCase().startsWith('de'));if(v)u.voice=v;u.onstart=()=>{ecoSpoken=true};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function ecoShow(){
+  const st=document.createElement('style');st.textContent=`#eco{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 35%,#13213a 0%,#05080F 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px);perspective:900px;transition:opacity .25s}#eco.out{opacity:0}
+#eco .scene{transform-style:preserve-3d;animation:ecoSway 5s ease-in-out infinite;text-align:center;width:100%;max-width:420px}
+@keyframes ecoSway{0%,100%{transform:rotateY(-16deg) rotateX(6deg)}50%{transform:rotateY(16deg) rotateX(-4deg)}}
+#eco .leaf{width:96px;height:96px;margin:0 auto 10px;transform:translateZ(70px);filter:drop-shadow(0 10px 14px rgba(0,0,0,.7));animation:ecoFloat 2.4s ease-in-out infinite}
+@keyframes ecoFloat{0%,100%{transform:translateZ(70px) translateY(0)}50%{transform:translateZ(70px) translateY(-10px)}}
+#eco .tr,#eco .de{font-weight:900;letter-spacing:.5px;line-height:1.1;background:linear-gradient(180deg,#fff3b0 0%,#f2c230 45%,#a8760a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #7a5200) drop-shadow(2px 2px 0 #6a4600) drop-shadow(3px 3px 0 #5a3a00) drop-shadow(4px 4px 0 #4a2f00) drop-shadow(6px 8px 10px rgba(0,0,0,.8))}
+#eco .tr{font-size:clamp(30px,9vw,44px);transform:translateZ(50px)}
+#eco .de{font-size:clamp(22px,6.4vw,30px);margin-top:16px;transform:translateZ(30px);opacity:.95}
+#eco .ok{margin-top:44px;transform:translateZ(60px);font:800 22px system-ui,-apple-system,sans-serif;color:#1a1200;background:linear-gradient(180deg,#ffe58a,#e0a812 60%,#a8760a);border:0;border-radius:18px;padding:16px 64px;box-shadow:0 6px 0 #6a4600,0 14px 22px rgba(0,0,0,.7);cursor:pointer}
+#eco .ok:active{transform:translateZ(60px) translateY(5px);box-shadow:0 1px 0 #6a4600,0 6px 10px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){#eco .scene,#eco .leaf{animation:none}}`;
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.id='eco';
+  d.innerHTML=`<div class="scene"><svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="#f2c230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 4 9 4 16c0 1.5.3 2.8.8 4C6 14 10 11 15 10c-4 2-7 5-8.5 10.5 1 .3 2.2.5 3.5.5 7 0 10-6 10-17z" fill="rgba(242,194,48,.18)"/></svg><div class="tr">Arabayı ECO MODUNA AL</div><div class="de">Stelle das Auto in den ECO-Modus</div></div><button class="ok" data-act="ecook">Tamam</button>`;
+  d.addEventListener('pointerdown',()=>{if(!ecoSpoken)ecoSay()});
+  document.body.appendChild(d);
+  setTimeout(ecoSay,400);
+}
+ecoShow();
 render();loadEvents();
 setInterval(()=>{const t=$('#tm');if(t&&S.active)t.textContent=hms(activeMin()*60000)},1000);
 setInterval(()=>{if(tab==='ana'&&!$('#layer').innerHTML&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()},30000);
